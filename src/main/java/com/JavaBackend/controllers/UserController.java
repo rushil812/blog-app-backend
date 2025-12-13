@@ -42,7 +42,7 @@ public class UserController {
     @DeleteMapping("/{userId}")
     public ResponseEntity<DeleteUserResponse> deleteUser(@PathVariable String userId) {
 
-        this.userService.deleteUser(userId);
+        userService.deleteUser(userId);
 
         DeleteUserResponse response = new DeleteUserResponse("User deleted successfully", true);
         return new ResponseEntity<>(response, HttpStatus.OK);
