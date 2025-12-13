@@ -11,6 +11,7 @@ import com.JavaBackend.entities.User;
 import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
+import java.util.UUID;
 import org.springframework.web.client.HttpClientErrorException;
 
 @Service
@@ -22,13 +23,14 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto createUser(UserDto userDto) {
         User user = dtoToUser(userDto);
+        user.setId(UUID.randomUUID().toString());
         User savedUser = userRepo.save(user);
 
         return this.userToDto(savedUser);
     }
 
     @Override
-    public UserDto updateUser(UserDto userDto, Integer userId){
+    public UserDto updateUser(UserDto userDto, String userId){
         User user=this.userRepo.findById(userId).orElseThrow(()->new ResourceNotFoundException("user","Id",userId));
 
         user.setName(userDto.getName());
@@ -43,7 +45,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto getUserById(Integer userId) {
+    public UserDto getUserById(String userId) {
         User user = this.userRepo.findById(userId).orElseThrow(()->new ResourceNotFoundException("user","Id",userId));
 
          return userToDto(user);
@@ -57,7 +59,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void deleteUser(Integer UserId) {
+    public void deleteUser(String UserId) {
        User user = this.userRepo.findById(UserId).orElseThrow(()-> new ResourceNotFoundException("User","Id",UserId));
        this.userRepo.delete(user);
     }
