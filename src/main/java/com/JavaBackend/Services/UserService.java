@@ -8,13 +8,13 @@ public interface UserService {
 
     public UserDto createUser(UserDto user);
 
-    public UserDto updateUser(UserDto user, Integer userId);
+    public UserDto updateUser(UserDto user, String userId);
 
-    public UserDto getUserById(Integer userId);
+    public UserDto getUserById(String userId);
 
     public List<UserDto> getAllUsers();
 
-    public void deleteUser(Integer UserId);
+    public void deleteUser(String UserId);
 
 
 }

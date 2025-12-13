@@ -1,12 +1,12 @@
 package com.JavaBackend.controllers;
 
 import com.JavaBackend.Services.UserService;
+import com.JavaBackend.payloads.DeleteUserResponse;
 import com.JavaBackend.payloads.UserDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.JavaBackend.payloads.ApiResponse;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -27,7 +27,7 @@ public class UserController {
 
     // GET API
     @GetMapping("/{userId}")
-    public ResponseEntity<UserDto> getUserById(@PathVariable Integer userId) {
+    public ResponseEntity<UserDto> getUserById(@PathVariable String userId) {
         UserDto userDto = this.userService.getUserById(userId);
         return new ResponseEntity<>(userDto, HttpStatus.OK);
     }
@@ -40,11 +40,11 @@ public class UserController {
     }
 
     @DeleteMapping("/{userId}")
-    public ResponseEntity<ApiResponse> deleteUser(@PathVariable Integer userId) {
+    public ResponseEntity<DeleteUserResponse> deleteUser(@PathVariable String userId) {
 
         this.userService.deleteUser(userId);
 
-        ApiResponse response = new ApiResponse("User deleted successfully", true);
+        DeleteUserResponse response = new DeleteUserResponse("User deleted successfully", true);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

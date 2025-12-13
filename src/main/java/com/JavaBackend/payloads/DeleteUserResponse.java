@@ -9,7 +9,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class ApiResponse {
+public class DeleteUserResponse {
     private String message;
     private boolean success;
 }
